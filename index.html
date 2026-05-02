@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US &amp; Allied Energetics Industrial Base — Synthesis Report</title>
+<style>
+  :root {
+    --ink: #0e1726;
+    --ink-soft: #2a3447;
+    --muted: #5b6778;
+    --rule: #d8dee7;
+    --rule-soft: #ebeff5;
+    --bg: #fbfbf8;
+    --panel: #ffffff;
+    --accent: #8b1e1e;
+    --accent-soft: #f5e6e6;
+    --green: #1e6b3a;
+    --amber: #b8730d;
+    --red: #8b1e1e;
+    --tag-bg: #eef2f8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 "Charter", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 32px 96px; }
+
+  /* Masthead */
+  .mast {
+    border-top: 4px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 0 22px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .mast .brand {
+    font: 600 12px/1 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .mast .meta {
+    font: 12px/1.4 "Helvetica Neue", Arial, sans-serif;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  h1 {
+    font: 700 36px/1.18 "Charter", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+    margin: 8px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .deck {
+    font: 18px/1.45 "Charter", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+    color: var(--ink-soft);
+    max-width: 760px;
+    margin: 0 0 22px;
+  }
+  .scope {
+    font: 12px/1.55 "Helvetica Neue", Arial, sans-serif;
+    color: var(--muted);
+    border-left: 3px solid var(--rule);
+    padding: 4px 0 4px 14px;
+    margin: 0 0 36px;
+  }
+
+  /* Section structure */
+  section { margin: 0 0 44px; }
+  h2 {
+    font: 600 11px/1 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--ink);
+    padding-top: 10px;
+    margin: 0 0 14px;
+  }
+  h3 {
+    font: 600 22px/1.25 "Charter", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+    margin: 0 0 12px;
+  }
+  h4 {
+    font: 700 13px/1.3 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 18px 0 8px;
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  small, .small { font-size: 12px; color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(139,30,30,0.25); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* Citations */
+  sup.cite { font-size: 10px; line-height: 0; vertical-align: super; margin-left: 1px; white-space: nowrap; }
+  sup.cite a { color: var(--accent); border-bottom: none; padding: 0 1px; }
+  sup.cite a:hover { text-decoration: underline; }
+  sup.cite a + a { margin-left: 2px; }
+
+  /* KPI strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 0 0 32px;
+  }
+  .kpi {
+    background: var(--panel);
+    padding: 16px 16px 18px;
+  }
+  .kpi .v {
+    font: 700 26px/1.05 "Charter", "Iowan Old Style", "Palatino Linotype", "Georgia", serif;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .kpi .l {
+    font: 11px/1.35 "Helvetica Neue", Arial, sans-serif;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .kpi .n {
+    font: 11px/1.4 "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  /* Cards / panels */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    margin: 0 0 14px;
+  }
+  .panel.accent { border-left: 4px solid var(--accent); }
+
+  /* Two-col on wide */
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 760px) {
+    .two { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .wrap { padding: 24px 18px 64px; }
+    h1 { font-size: 28px; }
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 13.5px;
+  }
+  thead th {
+    text-align: left;
+    font: 600 11px/1.3 "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--ink);
+    padding: 8px 10px;
+    vertical-align: bottom;
+  }
+  tbody td {
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 9px 10px;
+    vertical-align: top;
+  }
+  tbody tr:hover td { background: #fafaf5; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.tag { white-space: nowrap; }
+
+  /* Chip / tier badges */
+  .chip {
+    display: inline-block;
+    font: 600 10px/1 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 7px;
+    border-radius: 2px;
+    background: var(--tag-bg);
+    color: var(--ink-soft);
+  }
+  .chip.red { background: #f5dede; color: #6b1414; }
+  .chip.amber { background: #f7ebd2; color: #6e4a0a; }
+  .chip.green { background: #d9eadf; color: #14502b; }
+
+  /* Pull-out callouts */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font: 12px/1.55 "Helvetica Neue", Arial, sans-serif;
+    color: var(--muted);
+  }
+  footer a { color: var(--ink-soft); border-bottom-color: var(--rule); }
+
+  /* TOC */
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 14px 18px;
+    margin: 0 0 32px;
+    font: 13px/1.6 "Helvetica Neue", Arial, sans-serif;
+  }
+  nav.toc ol { columns: 2; column-gap: 28px; padding-left: 22px; margin: 4px 0 0; }
+  @media (max-width: 760px) { nav.toc ol { columns: 1; } }
+  nav.toc a { color: var(--ink-soft); border-bottom: none; }
+  nav.toc a:hover { color: var(--accent); }
+
+  /* Print */
+  @media print {
+    body { background: white; font-size: 10.5pt; }
+    .wrap { max-width: none; padding: 0.5in 0.6in; }
+    .panel, .kpi, table { break-inside: avoid; }
+    a { color: var(--ink); border: none; }
+    nav.toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="brand">Defense Industrial Base &middot; Research Synthesis</div>
+  <div class="meta">
+    Compiled 2026&#8209;05&#8209;02 &middot; v1.0<br>
+    All sources accessed 2026&#8209;05&#8209;02
+  </div>
+</header>
+
+<h1>US and Allied Energetics Industrial Base</h1>
+<p class="deck">A synthesis of policy and investment, domestic producer landscape, foreign precursor dependencies, allied production base, and binding bottlenecks across the chemicals and propellants that fill American and NATO munitions.</p>
+
+<p class="scope"><strong>Scope.</strong> Five parallel research streams covering DoD direct investment, GOCO and commercial producers, single-source precursor chemistries, allied (UK, EU, Nordics, Canada, Australia, Japan, Korea, Israel) energetics capex, and the bottlenecks the capex does and does not address. Period: roughly Feb 2022 (Ukraine supplemental cycle begins) through April 2026.</p>
+
+<p class="scope"><strong>Citation key.</strong> Inline citations use the format <sup class="cite"><a href="#sources">N·Sx</a></sup> where N is the stream number (1 = policy/investment; 2 = domestic producers; 3 = precursor dependencies; 4 = allied base; 5 = bottlenecks/capex) and Sx is the source ID within that stream's source table. Each tag links to the corresponding stream file where the full citation, URL and access date are recorded.</p>
+
+<nav class="toc" aria-label="Contents">
+  <strong>Contents</strong>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#kpis">Headline numbers</a></li>
+    <li><a href="#policy">1. Policy &amp; investment</a></li>
+    <li><a href="#producers">2. Domestic producers</a></li>
+    <li><a href="#precursors">3. Precursor dependencies</a></li>
+    <li><a href="#allied">4. Allied base</a></li>
+    <li><a href="#bottlenecks">5. Bottlenecks vs. capex</a></li>
+    <li><a href="#chronology">Capex chronology 2022–2026</a></li>
+    <li><a href="#sources">Sources &amp; methodology</a></li>
+  </ol>
+</nav>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<section id="summary">
+<h2>Executive summary</h2>
+<div class="panel accent">
+<ul>
+  <li>The binding constraint on US munitions output is <strong>energetics, not metal parts</strong>. New 155&nbsp;mm forging and load-assemble-pack lines (Mesquite TX, Camden AR, Parsons KS, Iowa AAP) are coming online faster than the upstream chemicals to fill them. The Army hit ~40,000 rounds/month by Sept 2024 and has been stuck near that rate against a 100,000/month target now slipped to mid-2026.<sup class="cite"><a href="05-bottlenecks-capex.md">5·S1</a><a href="05-bottlenecks-capex.md">5·S2</a><a href="02-domestic-producers.md">2·S15</a><a href="02-domestic-producers.md">2·S17</a></sup></li>
+  <li>The single most important programme in motion is the <strong>Army's 15-year, ~$18&nbsp;billion Organic Industrial Base (OIB) Modernization Plan</strong> — $2.6&nbsp;B obligated FY23, $1.5&nbsp;B FY24 — covering 23 sites and over 2,500 underlying projects. Layered on top: a $3.1&nbsp;B FY24 Ukraine supplemental tranche aimed specifically at 155&nbsp;mm production, plus DPA Title&nbsp;III rounds approaching $1&nbsp;B/yr.<sup class="cite"><a href="01-policy-investment.md">1·S1</a><a href="01-policy-investment.md">1·S2</a><a href="01-policy-investment.md">1·S6</a><a href="01-policy-investment.md">1·S40</a></sup></li>
+  <li>The two most concentrated chokepoints in the conventional chain are <strong>Holston AAP</strong> (sole US producer of RDX, HMX, IMX-101/-104, NTO; new $8.8&nbsp;B / 10-year BAE operating contract Dec&nbsp;2023) and <strong>Radford AAP</strong> (sole North American producer of military-grade nitrocellulose; $1.3&nbsp;B BAE extension to end-2026; $10&nbsp;B-ceiling recompete in draft).<sup class="cite"><a href="01-policy-investment.md">1·S4</a><a href="01-policy-investment.md">1·S5</a><a href="01-policy-investment.md">1·S8</a><a href="02-domestic-producers.md">2·S1</a><a href="02-domestic-producers.md">2·S4</a><a href="02-domestic-producers.md">2·S6</a></sup></li>
+  <li><strong>TNT was not produced domestically between 1986 and 2024</strong>. The November 2024 award of $435&nbsp;M to REPKON USA-Defense LLC for a 5&nbsp;Mlb/yr plant at Graham, KY (target Nov 2028) restarts the chain. Until then, TNT for US 155&nbsp;mm shells is sourced from Poland, Australia, India, Türkiye and South Korea, or substituted by Holston-made IMX-101/-104.<sup class="cite"><a href="01-policy-investment.md">1·S10</a><a href="01-policy-investment.md">1·S11</a><a href="01-policy-investment.md">1·S12</a><a href="03-precursor-dependencies.md">3·S6</a><a href="03-precursor-dependencies.md">3·S8</a></sup></li>
+  <li><strong>China's leverage over the chain is concentrated and quantifiable.</strong> Beijing barred export of nitrocellulose and antimony to the US in August 2024 after a May 2024 explosion at Hubei Xuefei tightened global NC supply. China is the only country producing CL-20 at industrial scale, holds ~42% of global hexamine consumption (the RDX feedstock), historically the sole commercial supplier of 1,2,4-butanetriol (the BTTN missile-motor input), and is named as the source for nitroguanidine (Nantong Tianze, Sino-Agri, Beilite) and for the sodium perchlorate Iran is buying for its missile programme.<sup class="cite"><a href="03-precursor-dependencies.md">3·S1</a><a href="03-precursor-dependencies.md">3·S2</a><a href="03-precursor-dependencies.md">3·S15</a><a href="03-precursor-dependencies.md">3·S17</a><a href="03-precursor-dependencies.md">3·S20</a><a href="03-precursor-dependencies.md">3·S23</a><a href="03-precursor-dependencies.md">3·S13</a></sup></li>
+  <li><strong>Allied capacity does not substitute for US sole-source positions.</strong> Europe's energetics base (Eurenco €650&nbsp;M, Rheinmetall ~€600&nbsp;M Unterlüß plus €535&nbsp;M Romania, BAE Systems Glascoed 16× expansion within £6&nbsp;B SDR&nbsp;2025 munitions spend) is real but absorbed by NATO European demand. Canada's GD-OTS Valleyfield is the principal allied propellant overflow for US 155&nbsp;mm. Korea's Hanwha is planting the flag inside the US (Pine Bluff Arsenal $1–1.3&nbsp;B MCS plant, preliminary lease Jan 2026).<sup class="cite"><a href="04-allied-base.md">4·S1</a><a href="04-allied-base.md">4·S2</a><a href="04-allied-base.md">4·S7</a><a href="04-allied-base.md">4·S11</a><a href="04-allied-base.md">4·S14</a><a href="04-allied-base.md">4·S19</a><a href="04-allied-base.md">4·S33</a></sup></li>
+  <li><strong>Where the capex story breaks down.</strong> Energetic plasticisers (NG, BDNPA/F, BTTN), nitroguanidine for triple-base propellant, DNAN for IMX, and the energetics-chemist workforce pipeline are structurally underfunded. These are the most plausible failure points for the FY26–28 ramps in PAC-3 (to 2,000/yr), Tomahawk (to 1,000/yr), JASSM/LRASM (to 1,100/yr) and 155&nbsp;mm (to 100,000/mo).<sup class="cite"><a href="05-bottlenecks-capex.md">5·S11</a><a href="05-bottlenecks-capex.md">5·S18</a><a href="05-bottlenecks-capex.md">5·S21</a><a href="03-precursor-dependencies.md">3·S18</a></sup></li>
+</ul>
+</div>
+</section>
+
+<!-- ================= KPIs ================= -->
+<section id="kpis">
+<h2>Headline numbers</h2>
+<div class="kpis">
+  <div class="kpi"><div class="v">~$18&nbsp;B</div><div class="l">Army OIB plan</div><div class="n">15-yr, 23 sites, &gt;2,500 projects<sup class="cite"><a href="01-policy-investment.md">1·S1</a><a href="01-policy-investment.md">1·S2</a></sup></div></div>
+  <div class="kpi"><div class="v">$8.8&nbsp;B</div><div class="l">Holston operating contract</div><div class="n">10-yr BAE OSI, 2024–2033<sup class="cite"><a href="01-policy-investment.md">1·S4</a><a href="01-policy-investment.md">1·S5</a></sup></div></div>
+  <div class="kpi"><div class="v">$1.3&nbsp;B</div><div class="l">Radford 5-yr extension</div><div class="n">BAE OSI, ends 31 Dec 2026<sup class="cite"><a href="01-policy-investment.md">1·S8</a><a href="01-policy-investment.md">1·S9</a></sup></div></div>
+  <div class="kpi"><div class="v">$10&nbsp;B</div><div class="l">Radford recompete ceiling</div><div class="n">Draft RFP Dec 2025; up to 30 yrs<sup class="cite"><a href="02-domestic-producers.md">2·S4</a></sup></div></div>
+  <div class="kpi"><div class="v">$435&nbsp;M</div><div class="l">First US TNT plant since 1986</div><div class="n">REPKON USA, Graham KY, ~Nov 2028<sup class="cite"><a href="01-policy-investment.md">1·S10</a><a href="01-policy-investment.md">1·S11</a></sup></div></div>
+  <div class="kpi"><div class="v">$100&nbsp;M</div><div class="l">AMPAC AP expansion</div><div class="n">Cedar City UT, +&gt;50% by 2026<sup class="cite"><a href="02-domestic-producers.md">2·S11</a><a href="02-domestic-producers.md">2·S12</a></sup></div></div>
+  <div class="kpi"><div class="v">~40 k</div><div class="l">155&nbsp;mm shells/month, current</div><div class="n">Target 100k slipped to mid-2026<sup class="cite"><a href="05-bottlenecks-capex.md">5·S1</a><a href="05-bottlenecks-capex.md">5·S2</a></sup></div></div>
+  <div class="kpi"><div class="v">$192.5&nbsp;M</div><div class="l">DPA Title III "Critical Chemicals"</div><div class="n">7 vendors, 22 chemicals, Feb 2024<sup class="cite"><a href="03-precursor-dependencies.md">3·S26</a><a href="03-precursor-dependencies.md">3·S27</a></sup></div></div>
+  <div class="kpi"><div class="v">$18.5&nbsp;B</div><div class="l">DoD shortfall to close NDS gap</div><div class="n">GAO-24-106959, 99 materials in shortfall<sup class="cite"><a href="01-policy-investment.md">1·S22</a></sup></div></div>
+  <div class="kpi"><div class="v">€500&nbsp;M</div><div class="l">EU ASAP allocation</div><div class="n">31 projects across 14+ states<sup class="cite"><a href="04-allied-base.md">4·S22</a></sup></div></div>
+  <div class="kpi"><div class="v">A$16–21&nbsp;B</div><div class="l">Australia GWEO Enterprise</div><div class="n">10-yr decadal envelope, ~5% IIP<sup class="cite"><a href="04-allied-base.md">4·S20</a></sup></div></div>
+  <div class="kpi"><div class="v">C$1.4&nbsp;B</div><div class="l">Canada domestic ammo package</div><div class="n">McGuinty announcement, Mar 2026<sup class="cite"><a href="04-allied-base.md">4·S30</a></sup></div></div>
+</div>
+</section>
+
+<!-- ================= POLICY ================= -->
+<section id="policy">
+<h2>1 &middot; Policy and investment mobilisation</h2>
+<h3>The legislative and appropriations spine</h3>
+<p>The current cycle is built on three legislative anchors. The <strong>FY24 NDAA (P.L.&nbsp;118-31)</strong> Subtitle&nbsp;C ("Energetics and Other Munitions Matters") established the Joint Energetics Transition Office (JETO, Sec.&nbsp;241), authorised a CL-20 incorporation pilot (Sec.&nbsp;243) and limited munitions chemical sourcing from "covered nations" (Sec.&nbsp;244).<sup class="cite"><a href="01-policy-investment.md">1·S14</a><a href="01-policy-investment.md">1·S15</a><a href="01-policy-investment.md">1·S16</a></sup> The <strong>FY25 NDAA (P.L.&nbsp;118-159)</strong> required a formal JETO budget line (Sec.&nbsp;211), enabled production-based support funding for GOGO facilities (Sec.&nbsp;332) and strengthened the National Defense Stockpile (Secs.&nbsp;1411–1413).<sup class="cite"><a href="01-policy-investment.md">1·S17</a><a href="01-policy-investment.md">1·S18</a></sup> The <strong>FY26 NDAA</strong> Sec.&nbsp;351 directs the Army to expand propellant, ammunition and Chinese-sole-source precursor production at sites including Pine Bluff Arsenal.<sup class="cite"><a href="01-policy-investment.md">1·S19</a><a href="01-policy-investment.md">1·S20</a><a href="01-policy-investment.md">1·S49</a></sup></p>
+
+<p>On the appropriations side, the <strong>FY24 Ukraine Security Supplemental (P.L.&nbsp;118-50, Apr&nbsp;2024)</strong> carried roughly $3.1&nbsp;B for Army 155&nbsp;mm production and OIB ammunition expansion: $600&nbsp;M to triple HSAAP IMX-104 from ~5 to 13&nbsp;Mlb/yr; $93&nbsp;M to re-establish M6 propellant at RFAAP (a propellant no longer made in the US); $650&nbsp;M originally programmed for domestic TNT (subsequently captured by the $435&nbsp;M REPKON contract); $80&nbsp;M Scranton, $21&nbsp;M Hanover, $14&nbsp;M Goex black powder; plus $850&nbsp;M for 600,000 projectiles and $700&nbsp;M for 2&nbsp;M propelling charges.<sup class="cite"><a href="01-policy-investment.md">1·S6</a><a href="01-policy-investment.md">1·S7</a><a href="01-policy-investment.md">1·S48</a></sup></p>
+
+<h4>OIB Modernization Plan — what FY24 actually obligated</h4>
+<table>
+<thead><tr><th>Line</th><th>Detail</th></tr></thead>
+<tbody>
+<tr><td>Plan size</td><td>~$18&nbsp;B / 15 yrs, &gt;500 initiatives, &gt;2,500 underlying projects across 23 arsenals/depots/AAPs<sup class="cite"><a href="01-policy-investment.md">1·S1</a><a href="01-policy-investment.md">1·S2</a></sup></td></tr>
+<tr><td>FY23 obligation</td><td>$2.6&nbsp;B<sup class="cite"><a href="01-policy-investment.md">1·S1</a><a href="01-policy-investment.md">1·S2</a></sup></td></tr>
+<tr><td>FY24 obligation</td><td>$1.5&nbsp;B (~$430&nbsp;M OMA R&amp;M + ~$530&nbsp;M Working Capital Fund + supplemental tranches; 150+ Year-One projects executed)<sup class="cite"><a href="01-policy-investment.md">1·S1</a></sup></td></tr>
+<tr><td>FY25 outlook (TACOM)</td><td>~$5&nbsp;B share of total; $75–100&nbsp;M infrastructure investments planned in FY25<sup class="cite"><a href="01-policy-investment.md">1·S2</a></sup></td></tr>
+<tr><td>HSAAP energetics LOEs</td><td>Natural-gas steam plant (online 2021); fluid-energy mill (2 trains, ~4&nbsp;Mlb/yr finely-ground RDX); WAARP replacement (1943-era); new acid/nitration/wash/filter and kettle-drying for RDX/HMX expansion; new IM melt-cast for IMX<sup class="cite"><a href="01-policy-investment.md">1·S26</a><a href="01-policy-investment.md">1·S28</a></sup></td></tr>
+<tr><td>RFAAP energetics LOEs</td><td>NAC/SAC online; new NC facility commissioning (IOC Q4 FY26, full Q1 FY31); M6 propellant line stand-up under FY24 supplemental<sup class="cite"><a href="01-policy-investment.md">1·S30</a><a href="01-policy-investment.md">1·S32</a><a href="02-domestic-producers.md">2·S13</a></sup></td></tr>
+<tr><td>Pine Bluff secondary-source LOE</td><td>Hanwha Munitions Campus, $1.3&nbsp;B / 1,065 acres; NC, RDX, propellants<sup class="cite"><a href="01-policy-investment.md">1·S20</a><a href="01-policy-investment.md">1·S21</a></sup></td></tr>
+</tbody>
+</table>
+
+<h4>IBAS / DPA Title III — energetics-relevant awards</h4>
+<table>
+<thead><tr><th>Date</th><th>Award</th><th>Recipient</th><th>Value</th><th>Scope</th></tr></thead>
+<tbody>
+<tr><td>Aug 2022 → Feb 2024 ext.</td><td>IBAS — Critical Chemicals for Munitions Pilot</td><td>ACMI Federal</td><td class="num">$15&nbsp;M ext.</td><td>Demand aggregation for an energetic precursor unavailable for nearly 20 years; mil-spec chemical replacement; continuous-flow chemistry. 16:1 leverage Y1.<sup class="cite"><a href="01-policy-investment.md">1·S13</a></sup></td></tr>
+<tr><td>FY23 cumulative</td><td>IBAS chemicals/munitions</td><td>Multiple</td><td class="num">$67.8&nbsp;M</td><td>Slice of the ICAM office's ~$700&nbsp;M total 2023 awards<sup class="cite"><a href="01-policy-investment.md">1·S13</a></sup></td></tr>
+<tr><td>Feb 2024</td><td>DPA Title III "Critical Defense Chemicals"</td><td>7 vendors</td><td class="num">$192.5&nbsp;M</td><td>22 chemicals: oxidisers, stabilisers, energetics precursors. Lacamas Labs $86.2M; CoorsTek $49.6M; Magrathea Metals $19.6M; METSS $14.0M; Goex/Estes $13.0M; Synthio Chemicals $8.2M; Powdermet $1.9M.<sup class="cite"><a href="03-precursor-dependencies.md">3·S26</a><a href="03-precursor-dependencies.md">3·S27</a></sup></td></tr>
+<tr><td>Nov 2024</td><td>NQ recrystallisation</td><td>CCC + Estes Energetics</td><td class="num">$5.1&nbsp;M</td><td>Demonstrate domestic process; Alzchem-supplied bulk NQ otherwise<sup class="cite"><a href="03-precursor-dependencies.md">3·S25</a><a href="02-domestic-producers.md">2·S14</a></sup></td></tr>
+<tr><td>Dec 2024</td><td>Advanced integrated motor manufacturing</td><td>X-Bow Launch Systems</td><td class="num">$191.3&nbsp;M / 4&nbsp;yrs</td><td>Demonstrate advanced SRM propellant manufacturing<sup class="cite"><a href="01-policy-investment.md">1·S35</a></sup></td></tr>
+<tr><td>26 Sep 2025</td><td>SRM nozzle insulation / capacity</td><td>Americarb / GD-OTS</td><td class="num">$33.5&nbsp;M</td><td>$12.6M Americarb (CRP for nozzles); $20.9M GD-OTS<sup class="cite"><a href="01-policy-investment.md">1·S36</a><a href="01-policy-investment.md">1·S37</a></sup></td></tr>
+<tr><td>23 Dec 2025</td><td>SRM components</td><td>Systima / R.E. Darling</td><td class="num">$32.7&nbsp;M</td><td>$5.0M Systima (nozzle line); $27.7M REDAR (case insulation)<sup class="cite"><a href="01-policy-investment.md">1·S38</a><a href="01-policy-investment.md">1·S39</a></sup></td></tr>
+</tbody>
+</table>
+<p class="small">DPA Title&nbsp;III FY25 Purchases Office made 21 investments totaling $939.7&nbsp;M with $88.0&nbsp;M recipient cost share.<sup class="cite"><a href="01-policy-investment.md">1·S40</a></sup></p>
+
+<div class="callout"><strong>What GAO has been saying.</strong> GAO-24-106959 (Sept 2024) found National Defense Stockpile shortfalls rose <strong>167%</strong> from 37 to 99 materials FY19→FY23; DoD estimated $18.5&nbsp;B was needed to close the gap, more than 80× the funding actually received over the prior 5 years. Over 90% of FY23 shortfall materials had ≤1 domestic supplier.<sup class="cite"><a href="01-policy-investment.md">1·S22</a><a href="01-policy-investment.md">1·S23</a></sup> GAO-25-107016 (March 2025) identified 66 risks across 11 NNSA explosives supply chains at NNSA's ~$4&nbsp;B explosives infrastructure; 7 of 11 chains had product not meeting test specs, 8 of 11 had a precursor at risk of becoming unavailable.<sup class="cite"><a href="01-policy-investment.md">1·S24</a><a href="01-policy-investment.md">1·S25</a></sup></div>
+</section>
+
+<!-- ================= PRODUCERS ================= -->
+<section id="producers">
+<h2>2 &middot; Domestic producer landscape</h2>
+<h3>The GOCO core and where the dollars are going</h3>
+
+<table>
+<thead><tr><th>Plant</th><th>Operator</th><th>Primary products</th><th>Recent contract value</th></tr></thead>
+<tbody>
+<tr><td><strong>Holston AAP</strong> (Kingsport TN)</td><td>BAE Systems Ordnance Systems Inc. (since 1999)</td><td>RDX, HMX, FEM-RDX, Comp&nbsp;B, IMX-101, IMX-104, NTO; sole US producer at scale</td><td class="num">$8.8&nbsp;B / 10&nbsp;yr (Dec 2023)<br><span class="small">Parsons $169.5M ANSol Tank Farm (Jun 2025); $164M EDC (Mar 2023)</span><sup class="cite"><a href="02-domestic-producers.md">2·S1</a><a href="02-domestic-producers.md">2·S2</a><a href="02-domestic-producers.md">2·S20</a><a href="02-domestic-producers.md">2·S27</a><a href="02-domestic-producers.md">2·S33</a></sup></td></tr>
+<tr><td><strong>Radford AAP</strong> (VA)</td><td>BAE Systems OSI (since 2011) — extension to 31 Dec 2026</td><td>Sole NA producer of mil-grade NC; 29 propellant types (single/double/triple-base); M6 propellant re-establishment</td><td class="num">$1.3&nbsp;B / 5&nbsp;yr ext. (Jul 2022)<br><span class="small">$10&nbsp;B-ceiling IDIQ recompete drafted Dec 2025</span><sup class="cite"><a href="02-domestic-producers.md">2·S4</a><a href="02-domestic-producers.md">2·S5</a><a href="02-domestic-producers.md">2·S6</a><a href="02-domestic-producers.md">2·S7</a></sup></td></tr>
+<tr><td><strong>Lake City AAP</strong> (Independence MO)</td><td>Olin Winchester (since Oct 2020)</td><td>5.56 / 7.62 / .50-cal small-arms; 1.6&nbsp;B rds/yr surge req.</td><td class="num">$28.3&nbsp;M base + NGSW build<br><span class="small">450,000&nbsp;sq&nbsp;ft 6.8&nbsp;mm NGSW plant; groundbreaking 12 Feb 2025</span><sup class="cite"><a href="02-domestic-producers.md">2·S32</a><a href="02-domestic-producers.md">2·S34</a><a href="02-domestic-producers.md">2·S35</a></sup></td></tr>
+<tr><td><strong>Iowa AAP</strong> (Middletown IA)</td><td>American Ordnance LLC (D&amp;Z subsidiary)</td><td>155&nbsp;mm M795/M1128, 40&nbsp;mm, 120&nbsp;mm tank, mortar charges, TOW/Hellfire/Javelin/Stinger components</td><td class="num">$635.2&nbsp;M MSM Group LAP contract (Aug 2025)<br><span class="small">36,000 155&nbsp;mm/yr highly automated; complete Aug 2029</span><sup class="cite"><a href="02-domestic-producers.md">2·S36</a><a href="02-domestic-producers.md">2·S38</a></sup></td></tr>
+<tr><td><strong>Scranton AAP</strong> (PA)</td><td>GD-OTS</td><td>155&nbsp;mm artillery shell forgings</td><td class="num">$217&nbsp;M task order (Apr 2023)<br><span class="small">Combined with Wilkes-Barre and Mesquite to 36k forgings/mo</span><sup class="cite"><a href="02-domestic-producers.md">2·S39</a><a href="02-domestic-producers.md">2·S40</a></sup></td></tr>
+<tr><td><strong>McAlester AAP</strong> (OK)</td><td>US Army (GoGo)</td><td>LAP for bombs/warheads, 20/40&nbsp;mm cartridges, propelling charges</td><td>Modernisation under OIB plan<sup class="cite"><a href="02-domestic-producers.md">2·S41</a></sup></td></tr>
+<tr><td><strong>Camden AR LAP</strong></td><td>GD-OTS (commercial)</td><td>155&nbsp;mm HE projectile LAP — final fill, assemble, pack</td><td class="num">$110&nbsp;M GD-OTS investment<br><span class="small">Two LAP lines, 50,000 155&nbsp;mm/mo at FOC; opened 22 Apr 2025</span><sup class="cite"><a href="02-domestic-producers.md">2·S43</a><a href="02-domestic-producers.md">2·S44</a><a href="02-domestic-producers.md">2·S46</a></sup></td></tr>
+<tr><td><strong>Parsons KS</strong> (former KAAP)</td><td>D&amp;Z / American Ordnance</td><td>New 155&nbsp;mm M795 LAP line</td><td class="num">$36&nbsp;M Army NRE<br><span class="small">12,000 155&nbsp;mm/mo at FOC; ribbon-cut 8 Apr 2026</span><sup class="cite"><a href="02-domestic-producers.md">2·S42</a></sup></td></tr>
+</tbody>
+</table>
+
+<h4>Concentration: who makes what, and where the single-source flags fly</h4>
+<table>
+<thead><tr><th>Energetic material</th><th>US producer(s)</th><th>Sole source?</th><th>Capacity / target</th></tr></thead>
+<tbody>
+<tr><td>RDX (Type I + II)</td><td>Holston AAP (BAE OSI)</td><td><span class="chip red">Yes</span></td><td>8 → 15&nbsp;Mlb/yr via new nitration facility; "more than double" RDX Type II by July 2028<sup class="cite"><a href="02-domestic-producers.md">2·S2</a><a href="02-domestic-producers.md">2·S13</a><a href="02-domestic-producers.md">2·S26</a></sup></td></tr>
+<tr><td>HMX</td><td>Holston AAP (BAE OSI)</td><td><span class="chip red">Yes</span></td><td>Historic ~700,000 lb/mo; modernisation underway<sup class="cite"><a href="02-domestic-producers.md">2·S2</a></sup></td></tr>
+<tr><td>CL-20 (HNIW)</td><td>Holston pilot only</td><td><span class="chip red">No US production at scale</span></td><td>~20,000 lb/yr possible with current precursors; <strong>China sole industrial-scale producer globally</strong><sup class="cite"><a href="02-domestic-producers.md">2·S62</a><a href="03-precursor-dependencies.md">3·S14</a><a href="03-precursor-dependencies.md">3·S15</a></sup></td></tr>
+<tr><td>TNT</td><td>None 1986–2026; REPKON KY in build</td><td><span class="chip red">Yes (until KY operational)</span></td><td>$435M ceiling, 5&nbsp;Mlb/yr target, ~Nov 2028<sup class="cite"><a href="02-domestic-producers.md">2·S8</a><a href="02-domestic-producers.md">2·S9</a><a href="03-precursor-dependencies.md">3·S6</a></sup></td></tr>
+<tr><td>Nitrocellulose (mil-grade Grade A)</td><td>Radford AAP (BAE OSI)</td><td><span class="chip red">Yes</span></td><td>New facility IOC Q4 FY26, full capability Q1 FY31; gap filled by France/CZ/KR/Canada imports<sup class="cite"><a href="02-domestic-producers.md">2·S5</a><a href="02-domestic-producers.md">2·S13</a><a href="02-domestic-producers.md">2·S29</a></sup></td></tr>
+<tr><td>Ammonium perchlorate (AP)</td><td>AMPAC Cedar City UT (NewMarket); Northrop qualified for some grades since 2021</td><td><span class="chip red">Yes — single site</span></td><td>+&gt;50% capacity via $100&nbsp;M expansion (board approval Apr 2025), complete 2026<sup class="cite"><a href="02-domestic-producers.md">2·S10</a><a href="02-domestic-producers.md">2·S11</a><a href="02-domestic-producers.md">2·S12</a></sup></td></tr>
+<tr><td>Nitroguanidine (NQ)</td><td>None producing today; recrystallisation pilot Nov 2024</td><td><span class="chip red">Yes — sole source: Alzchem (Germany)</span></td><td>Alzchem-built US plant targeted end-2029, $150&nbsp;M DoD-funded<sup class="cite"><a href="02-domestic-producers.md">2·S13</a><a href="02-domestic-producers.md">2·S14</a><a href="03-precursor-dependencies.md">3·S23</a></sup></td></tr>
+<tr><td>NTO (nitrotriazolone)</td><td>Holston AAP (BAE OSI)</td><td><span class="chip red">Yes</span></td><td>"Unmatched in the world"; capacity-constrained<sup class="cite"><a href="02-domestic-producers.md">2·S26</a><a href="02-domestic-producers.md">2·S63</a><a href="03-precursor-dependencies.md">3·S33</a></sup></td></tr>
+<tr><td>IMX-101 / IMX-104</td><td>Holston AAP (BAE OSI)</td><td><span class="chip red">Yes</span></td><td>IMX-104 tripling from ~5 → 13&nbsp;Mlb/yr under FY24 supplemental<sup class="cite"><a href="01-policy-investment.md">1·S6</a><a href="01-policy-investment.md">1·S7</a><a href="02-domestic-producers.md">2·S64</a></sup></td></tr>
+<tr><td>Black powder</td><td>Goex / Estes Energetics (Camp Minden LA)</td><td><span class="chip red">Yes — sole NA producer</span></td><td>Restored after 2021 explosion; $14&nbsp;M expansion under FY24 supplemental<sup class="cite"><a href="02-domestic-producers.md">2·S58</a><a href="01-policy-investment.md">1·S6</a></sup></td></tr>
+<tr><td>Ball Powder propellant</td><td>GD-OTS St. Marks FL</td><td><span class="chip amber">Effectively yes (~95% of US small-arms propellant)</span></td><td>~6,000&nbsp;t/yr; +20% expansion announced<sup class="cite"><a href="02-domestic-producers.md">2·S45</a></sup></td></tr>
+<tr><td>Solid rocket motor propellant (HTPB / AP composite)</td><td>Northrop (UT, MD, WV); L3Harris (Camden AR, Orange VA, Huntsville AL); Anduril (McHenry MS)</td><td><span class="chip amber">Duopoly with new entrants</span></td><td>NG: doubling UT capacity by 2027; L3Harris: 6× large-SRM at Camden; Anduril: 6,000/yr by end-2026<sup class="cite"><a href="02-domestic-producers.md">2·S18</a><a href="02-domestic-producers.md">2·S19</a><a href="02-domestic-producers.md">2·S21</a><a href="02-domestic-producers.md">2·S52</a></sup></td></tr>
+</tbody>
+</table>
+
+<h4>The 155&nbsp;mm production ramp — where the throughput is gated</h4>
+<p>Current rate ~40,000 rounds/month, flat since Sept 2024 against an original Oct 2025 target of 100,000/month, now slipped to mid-2026. Capacity additions on paper exceed 100k/mo when fully online; execution and energetics fill are the binding issues.<sup class="cite"><a href="02-domestic-producers.md">2·S15</a><a href="02-domestic-producers.md">2·S16</a><a href="02-domestic-producers.md">2·S17</a></sup></p>
+<table>
+<thead><tr><th>Site</th><th>Operator</th><th>New 155&nbsp;mm capacity at FOC</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Camden AR LAP</td><td>GD-OTS</td><td>50,000/mo (two LAP lines)</td><td>Opened 22 Apr 2025<sup class="cite"><a href="02-domestic-producers.md">2·S43</a><a href="02-domestic-producers.md">2·S44</a></sup></td></tr>
+<tr><td>Mesquite TX UAPL</td><td>GD-OTS</td><td>30,000/mo (forging)</td><td>Opened 29 May 2024; under cure notice Jun 2025 for under-performance<sup class="cite"><a href="02-domestic-producers.md">2·S15</a><a href="02-domestic-producers.md">2·S47</a><a href="02-domestic-producers.md">2·S48</a></sup></td></tr>
+<tr><td>Scranton AAP + Wilkes-Barre</td><td>GD-OTS</td><td>36,000/mo combined (forging)</td><td>Achieved 2024–2025<sup class="cite"><a href="02-domestic-producers.md">2·S39</a><a href="02-domestic-producers.md">2·S40</a></sup></td></tr>
+<tr><td>Parsons KS LAP</td><td>D&amp;Z</td><td>12,000/mo</td><td>Ribbon-cut 8 Apr 2026<sup class="cite"><a href="02-domestic-producers.md">2·S42</a></sup></td></tr>
+<tr><td>Iowa AAP MSM LAP</td><td>MSM Group N. America</td><td>~3,000/mo (36k/yr) at full</td><td>Completion target 10 Aug 2029<sup class="cite"><a href="02-domestic-producers.md">2·S38</a></sup></td></tr>
+<tr><td>GD Valleyfield (Canada)</td><td>GD-OTS Canada</td><td>~10,000/mo (recently online)</td><td>Acts as overflow<sup class="cite"><a href="02-domestic-producers.md">2·S16</a><a href="04-allied-base.md">4·S19</a></sup></td></tr>
+</tbody>
+</table>
+
+<p><strong>Energetics-specific binding constraints (Maj. Gen. Reim, Oct 2025):</strong> high-grade nitrocellulose, TNT/IMX-101 supply, propelling charges ("the LIMFAC quickly became propelling charges"), fuses, and equipment lead times for international flow-forming kit. NQ remains entirely imported from Alzchem.<sup class="cite"><a href="02-domestic-producers.md">2·S17</a><a href="02-domestic-producers.md">2·S70</a></sup></p>
+
+<div class="callout"><strong>Fragility you cannot capex away.</strong> Accurate Energetic Systems in McEwen TN — a sub-tier energetics supplier serving Northrop, L3Harris/Aerojet and Nammo — was destroyed in fatal explosions on 10 Oct 2025 that killed 16. TOSHA's Apr 2026 finding: 59 willful violations, $3.13&nbsp;M penalty (state-record). Promontory UT (Northrop) had a separate explosion in Apr 2024. Single-site sub-tier dependence is a continuing structural risk that no contract value resolves.<sup class="cite"><a href="02-domestic-producers.md">2·S24</a><a href="02-domestic-producers.md">2·S25</a><a href="05-bottlenecks-capex.md">5·S38</a></sup></div>
+</section>
+
+<!-- ================= PRECURSORS ================= -->
+<section id="precursors">
+<h2>3 &middot; Precursor chemical dependencies</h2>
+<h3>Where the upstream chemistry lives — and who controls it</h3>
+
+<table>
+<thead><tr><th>Precursor</th><th>Downstream use</th><th>Foreign suppliers (named)</th><th>Tier</th></tr></thead>
+<tbody>
+<tr><td><strong>Nitrocellulose (NC)</strong></td><td>Propellant base for nearly all guns/artillery</td><td>China (North Chemical Industries / Norinco — ~20% global; Hubei Xuefei #2). <strong>China export ban on NC and antimony to US, Aug 2024.</strong><sup class="cite"><a href="03-precursor-dependencies.md">3·S1</a><a href="03-precursor-dependencies.md">3·S2</a><a href="03-precursor-dependencies.md">3·S3</a><a href="03-precursor-dependencies.md">3·S4</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>TNT</strong></td><td>Artillery filler, IMX base</td><td>Poland (Nitro-Chem), Australia, India, S. Korea, Türkiye. ~100% import-dep until 2028.<sup class="cite"><a href="03-precursor-dependencies.md">3·S6</a><a href="03-precursor-dependencies.md">3·S7</a><a href="03-precursor-dependencies.md">3·S8</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>DNT (dinitrotoluene)</strong></td><td>TNT precursor</td><td>Poland, Türkiye, India, China. No US merchant supply.<sup class="cite"><a href="03-precursor-dependencies.md">3·S6</a><a href="03-precursor-dependencies.md">3·S28</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>Nitroguanidine (NQ)</strong></td><td>Triple-base propellant; IMX-101</td><td>China (Nantong Tianze, Sino-Agri United, Beilite); AlzChem (DE)<sup class="cite"><a href="03-precursor-dependencies.md">3·S23</a><a href="03-precursor-dependencies.md">3·S24</a><a href="03-precursor-dependencies.md">3·S25</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>Hexamine (HMTA)</strong></td><td>RDX feedstock (Bachmann process)</td><td>China ~40,000 t/yr (~42% of global consumption); India ~15,000 t/yr<sup class="cite"><a href="03-precursor-dependencies.md">3·S19</a><a href="03-precursor-dependencies.md">3·S20</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>CL-20 (HNIW)</strong></td><td>Highest-energy non-nuclear; binders/explosives</td><td><strong>China is the only country at industrial scale.</strong> US holds Holston/NSWC pilot only.<sup class="cite"><a href="03-precursor-dependencies.md">3·S14</a><a href="03-precursor-dependencies.md">3·S15</a><a href="03-precursor-dependencies.md">3·S37</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>1,2,4-Butanetriol (BT)</strong></td><td>BTTN — energetic plasticiser in nearly every US single-stage missile motor (Hellfire class)</td><td>"Single Chinese company" historically. SERDP project WP20-1391 engineering biosynthetic route via E. coli; targets 7–10× cost reduction.<sup class="cite"><a href="03-precursor-dependencies.md">3·S16</a><a href="03-precursor-dependencies.md">3·S17</a><a href="03-precursor-dependencies.md">3·S18</a></sup></td><td><span class="chip red">Red</span></td></tr>
+<tr><td><strong>Ammonium perchlorate (AP)</strong></td><td>SRM oxidiser</td><td>None (US export-controlled). <strong>Single-site domestic risk</strong> at AMPAC Cedar City.<sup class="cite"><a href="03-precursor-dependencies.md">3·S9</a><a href="03-precursor-dependencies.md">3·S10</a><a href="03-precursor-dependencies.md">3·S11</a></sup></td><td><span class="chip red">Red — single site</span></td></tr>
+<tr><td><strong>TATB</strong></td><td>Insensitive HE for nuclear stockpile (B61-12, W80-4, W87-1)</td><td>Holston sole; sole-source TATB-formulation supplier <strong>ceased ops 2022</strong> (per GAO-25-107016). NNSA restarted HESFP project at Pantex Aug 2024.<sup class="cite"><a href="03-precursor-dependencies.md">3·S38</a><a href="03-precursor-dependencies.md">3·S39</a></sup></td><td><span class="chip red">Red — single site</span></td></tr>
+<tr><td><strong>FOX-7 (DADNE)</strong></td><td>Insensitive HE candidate</td><td>Eurenco Bofors AB (Sweden) — sole industrial producer; US research only<sup class="cite"><a href="03-precursor-dependencies.md">3·S40</a></sup></td><td><span class="chip amber">Amber (low US use)</span></td></tr>
+<tr><td><strong>ADN</strong></td><td>Green oxidiser / propellant</td><td>Eurenco (Sweden); Russia historical. No US industrial production.<sup class="cite"><a href="03-precursor-dependencies.md">3·S41</a><a href="03-precursor-dependencies.md">3·S42</a></sup></td><td><span class="chip amber">Amber</span></td></tr>
+<tr><td><strong>GAP (glycidyl azide polymer)</strong></td><td>Energetic binder for advanced propellants</td><td>3M historic (St. Paul MN); Orion Chem (India), SyFC (S. Korea). Specialty single-source. No public DPA-funded onshoring identified.<sup class="cite"><a href="03-precursor-dependencies.md">3·S29</a><a href="03-precursor-dependencies.md">3·S30</a></sup></td><td><span class="chip amber">Amber</span></td></tr>
+<tr><td><strong>Sodium azide (NaN<sub>3</sub>)</strong></td><td>Tetrazoles, primary explosives</td><td>None continuous since TRW Mesa AZ closed mid-2003. Japan (historical anti-dump); China; Germany.<sup class="cite"><a href="03-precursor-dependencies.md">3·S35</a><a href="03-precursor-dependencies.md">3·S36</a></sup></td><td><span class="chip amber">Amber</span></td></tr>
+<tr><td><strong>NTO</strong></td><td>IMX-101/-104 ingredient</td><td>BAE at Holston AAP (domestic, capacity-constrained)<sup class="cite"><a href="03-precursor-dependencies.md">3·S33</a><a href="03-precursor-dependencies.md">3·S34</a></sup></td><td><span class="chip green">Green (cap-constrained)</span></td></tr>
+<tr><td><strong>Aluminium powder (energetic-grade)</strong></td><td>Solid propellant fuel; thermobarics</td><td>Valimet (Stockton CA) qualified DoD primary; Toyal America (Toyal Japan sub). Chinese suppliers active in lower grades.<sup class="cite"><a href="03-precursor-dependencies.md">3·S45</a><a href="03-precursor-dependencies.md">3·S46</a></sup></td><td><span class="chip amber">Amber</span></td></tr>
+<tr><td><strong>Boron (amorphous, energetic-grade)</strong></td><td>BPN/BKNO<sub>3</sub> igniters, decoy flares</td><td>China dominates upstream boron mining/refining; Türkiye (Eti Maden ~70% reserves)<sup class="cite"><a href="03-precursor-dependencies.md">3·S47</a></sup></td><td><span class="chip amber">Amber</span></td></tr>
+<tr><td><strong>Stabilisers (DPA, centralites) and 4-nitroanisole, 1,3,5-trichlorobenzene</strong></td><td>Propellant aging stabilisers; energetics precursors</td><td>Historic Chinese supply; now being onshored under Lacamas Labs / Synthio Chemicals (DPA Title III, Feb 2024)<sup class="cite"><a href="03-precursor-dependencies.md">3·S26</a><a href="03-precursor-dependencies.md">3·S27</a></sup></td><td><span class="chip amber">Amber → declining</span></td></tr>
+</tbody>
+</table>
+
+<h4>China-specific exposure summary</h4>
+<p>China is the dominant or sole-named foreign supplier for: nitrocellulose (with August 2024 export ban to US); CL-20 (only country at industrial scale); 1,2,4-butanetriol (historically single Chinese commercial producer); hexamine (~42% global consumption); nitroguanidine (Nantong Tianze, Sino-Agri United, Beilite Chemical); sodium perchlorate (Shenzhen Amor Logistics, China Chlorate Tech, Yanling Chuanxing — Treasury-sanctioned April 2025 for shipping to Iran); stabilisers and energetics precursors (now being onshored); antimony (63% of US imports, restricted alongside NC Aug 2024); cellulose and cotton linters.<sup class="cite"><a href="03-precursor-dependencies.md">3·S2</a><a href="03-precursor-dependencies.md">3·S3</a><a href="03-precursor-dependencies.md">3·S4</a><a href="03-precursor-dependencies.md">3·S13</a><a href="03-precursor-dependencies.md">3·S15</a><a href="03-precursor-dependencies.md">3·S17</a><a href="03-precursor-dependencies.md">3·S20</a><a href="03-precursor-dependencies.md">3·S23</a><a href="03-precursor-dependencies.md">3·S44</a></sup></p>
+
+<h4>India-specific exposure summary — friend-shoring opportunity, not a risk</h4>
+<p><strong>Munitions India Ltd (MIL)</strong> exports to Italy, Czech Republic, Spain, Slovenia totaled ~$135&nbsp;M Feb 2022 – Jul 2024; <strong>Solar Industries India</strong> won a ₹6,084 Cr Pinaka rocket contract Jan 2025 and ₹2,150 Cr export defense order Feb 2025; <strong>Premier Explosives Ltd</strong> chaffs/flares; <strong>Reliance Defense</strong> partnered with Rheinmetall for explosives/gunpowder. India ~15,000 t/yr hexamine makes it a meaningful alternative to Chinese feedstock, though Indian manufacturers themselves source upstream from a global market that includes Chinese chemistries.<sup class="cite"><a href="03-precursor-dependencies.md">3·S20</a><a href="03-precursor-dependencies.md">3·S48</a><a href="03-precursor-dependencies.md">3·S53</a><a href="03-precursor-dependencies.md">3·S54</a><a href="03-precursor-dependencies.md">3·S55</a></sup></p>
+
+<h4>Disruption timeline 2022–2026</h4>
+<table>
+<thead><tr><th>Date</th><th>Event</th><th>Materials affected</th></tr></thead>
+<tbody>
+<tr><td>Mar 11 2024</td><td>Fire/explosion at factory in Liuhe, Hubei (chemical)</td><td>n/a precise<sup class="cite"><a href="03-precursor-dependencies.md">3·S60</a></sup></td></tr>
+<tr><td>May 2024</td><td>Explosion at Hubei Xuefei (China #2 NC producer); 3 dead</td><td>Nitrocellulose<sup class="cite"><a href="03-precursor-dependencies.md">3·S1</a></sup></td></tr>
+<tr><td>Aug 2024</td><td>China announces export ban on NC and antimony to the US</td><td>NC, antimony<sup class="cite"><a href="03-precursor-dependencies.md">3·S2</a><a href="03-precursor-dependencies.md">3·S3</a></sup></td></tr>
+<tr><td>Oct 30 2024</td><td>Small explosion at Goex Industries, Camp Minden LA</td><td>Black powder<sup class="cite"><a href="03-precursor-dependencies.md">3·S61</a></sup></td></tr>
+<tr><td>Nov 2024</td><td>DoD awards $5.1&nbsp;M DPA Title III to recrystallise NQ domestically</td><td>Nitroguanidine<sup class="cite"><a href="03-precursor-dependencies.md">3·S25</a></sup></td></tr>
+<tr><td>Apr 14 2025</td><td>NewMarket/AMPAC approves $100&nbsp;M AP capacity expansion</td><td>Ammonium perchlorate<sup class="cite"><a href="03-precursor-dependencies.md">3·S9</a><a href="03-precursor-dependencies.md">3·S11</a></sup></td></tr>
+<tr><td>Apr 29 2025</td><td>US Treasury sanctions 6 Chinese entities + 6 Iranians for sodium perchlorate shipments</td><td>Sodium perchlorate / AP precursor<sup class="cite"><a href="03-precursor-dependencies.md">3·S12</a><a href="03-precursor-dependencies.md">3·S13</a></sup></td></tr>
+<tr><td>10 Oct 2025</td><td>Accurate Energetic Systems (McEwen TN) explosions; 16 killed</td><td>Sub-tier explosives manufacturing<sup class="cite"><a href="02-domestic-producers.md">2·S24</a><a href="02-domestic-producers.md">2·S25</a></sup></td></tr>
+<tr><td>Apr 28 2026</td><td>Lightning-strike blackout at Radford AAP; 2 treated</td><td>NC line<sup class="cite"><a href="03-precursor-dependencies.md">3·S62</a><a href="02-domestic-producers.md">2·S37</a></sup></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ================= ALLIED ================= -->
+<section id="allied">
+<h2>4 &middot; Allied production base</h2>
+<h3>Three sovereign anchors plus the Nordics</h3>
+<p>Europe's energetics base is centred on three sovereign anchors — <strong>Eurenco</strong> (France, state-controlled, multi-site Bergerac/Sorgues/Karlskoga/Clermont), <strong>Rheinmetall</strong> (Germany, Unterlüß 155&nbsp;mm + RDX, Nitrochemie JV propellants, Hagedorn-NC nitrocellulose, Expal Spain, Várpalota Hungary, Victoria Romania), and <strong>BAE Systems Land</strong> (UK, Glascoed filling, Radway Green small arms, Washington Tyne &amp; Wear). Together they account for the bulk of NATO European-side powder, NC, RDX, TNT and 155&nbsp;mm filling capacity. Total announced allied energetics capex 2024–2027 is roughly $20–25&nbsp;B.<sup class="cite"><a href="04-allied-base.md">4·S2</a><a href="04-allied-base.md">4·S7</a><a href="04-allied-base.md">4·S11</a><a href="04-allied-base.md">4·S29</a></sup></p>
+
+<table>
+<thead><tr><th>Country</th><th>Anchor company / plant</th><th>Recent capex / status</th></tr></thead>
+<tbody>
+<tr><td>UK</td><td>BAE Glascoed (Wales) — primary 155&nbsp;mm filling</td><td>£150&nbsp;M+ since 2022; new melt-cast filling Q3 2025; <strong>16× increase</strong>. SDR 2025 commits £6&nbsp;B munitions / £1.5&nbsp;B "always-on" / 6 new factories<sup class="cite"><a href="04-allied-base.md">4·S1</a><a href="04-allied-base.md">4·S2</a><a href="04-allied-base.md">4·S3</a></sup></td></tr>
+<tr><td>UK</td><td>Chemring Energetics UK (Ardeer, Scotland)</td><td>New propellants facility, live production early 2027; £90&nbsp;M+ NLAW orders since 2023<sup class="cite"><a href="04-allied-base.md">4·S5</a></sup></td></tr>
+<tr><td>FR</td><td>Eurenco — Bergerac (powder, NC, MCS)</td><td>€650&nbsp;M group capex 2024–26; Bergerac inauguration Mar 2025; 1,200&nbsp;t end-2025 → 1,800&nbsp;t end-2026; €76&nbsp;M EU ASAP<sup class="cite"><a href="04-allied-base.md">4·S6</a><a href="04-allied-base.md">4·S7</a><a href="04-allied-base.md">4·S8</a><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>FR</td><td>Eurenco — Sorgues (TNT, melt-pour HE)</td><td>~€100&nbsp;M, 600 → 1,300&nbsp;t/yr by 2028<sup class="cite"><a href="04-allied-base.md">4·S7</a></sup></td></tr>
+<tr><td>FR</td><td>KNDS France (Bourges, La Chapelle, Tarbes)</td><td>Tripled large-cal output; €41&nbsp;M ASAP; €23.5&nbsp;B order book; KNDS-PGZ 200,000 shells/yr (Dec 2024)<sup class="cite"><a href="04-allied-base.md">4·S9</a><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>DE</td><td>Rheinmetall Unterlüß — Europe's largest artillery plant + 1,900&nbsp;t/yr RDX</td><td>~€500–600&nbsp;M; opened 5 Sep 2025; ramp 25k → 350k rds/yr by 2027; €130&nbsp;M ASAP<sup class="cite"><a href="04-allied-base.md">4·S11</a><a href="04-allied-base.md">4·S12</a><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>DE</td><td>Rheinmetall — Hagedorn-NC (Lingen) acquisition</td><td>Acquired 2025; +90 staff; 4th NC node alongside Wimmis CH, Murcia ES, Wellington ZA<sup class="cite"><a href="04-allied-base.md">4·S29</a></sup></td></tr>
+<tr><td>DE</td><td>Diehl Defence</td><td>~€1&nbsp;B group capex (Mar 2025); IRIS-T to 800–1,000/yr; Stinger co-production MoU with Raytheon (Aug 2025)<sup class="cite"><a href="04-allied-base.md">4·S15</a></sup></td></tr>
+<tr><td>DE/CH</td><td>Nitrochemie (Rheinmetall + RUAG JV)</td><td>Aschau DE / Wimmis CH single/double/triple-base propellants<sup class="cite"><a href="04-allied-base.md">4·S29</a></sup></td></tr>
+<tr><td>EU</td><td>MBDA</td><td>€2.4&nbsp;B 2025–29; +33% output 2024; acquired remaining 50% of Roxel from Safran Dec 2024<sup class="cite"><a href="04-allied-base.md">4·S15</a><a href="04-allied-base.md">4·S10</a></sup></td></tr>
+<tr><td>IT</td><td>Leonardo / Simmel Difesa (Colleferro)</td><td>2,000 → 4,000 155&nbsp;mm/mo by Mar 2024<sup class="cite"><a href="04-allied-base.md">4·S16</a></sup></td></tr>
+<tr><td>ES</td><td>Rheinmetall Expal Munitions S.A.U.</td><td>Acquired Aug 2023 for ~€1.2&nbsp;B; €208&nbsp;M Spain order Mar 2024<sup class="cite"><a href="04-allied-base.md">4·S18</a></sup></td></tr>
+<tr><td>NO</td><td>Nammo Raufoss + Karlskoga (SE)</td><td>NOK 1.083&nbsp;B 15-yr MoD; 10× shell capacity by end 2026; Norway co-funded ~NOK 3&nbsp;B EU ASAP<sup class="cite"><a href="04-allied-base.md">4·S17</a><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>NO</td><td>Chemring Nobel (Sætre) — RDX/HMX/NTO</td><td>€66&nbsp;M ASAP (largest publicly noted); GBP 32&nbsp;M Norway co-fund; Oct 2024 feasibility study for new HE plant<sup class="cite"><a href="04-allied-base.md">4·S15</a><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>DK</td><td>Nammo Denmark (Elling)</td><td><strong>DKK 8.6&nbsp;B (~$1.23&nbsp;B)</strong> Acceleration Fund; production H2 2027<sup class="cite"><a href="04-allied-base.md">4·S25</a></sup></td></tr>
+<tr><td>RO</td><td>Rheinmetall Victoria SA JV</td><td>€535&nbsp;M powder/MCS plant; ~300k MCS + 750&nbsp;t powder/yr; ops 2026–2028<sup class="cite"><a href="04-allied-base.md">4·S14</a></sup></td></tr>
+<tr><td>CA</td><td>GD-OTS Valleyfield (QC) — M31A2 propellant</td><td>C$682&nbsp;M (~$488&nbsp;M) US-funded expansion; 6 → 16&nbsp;Mlb/yr by 2028<sup class="cite"><a href="04-allied-base.md">4·S19</a><a href="05-bottlenecks-capex.md">5·S29</a></sup></td></tr>
+<tr><td>CA</td><td>IMT Precision (Ingersoll ON)</td><td>C$305.4&nbsp;M federal Mar 2026; 15,000 155&nbsp;mm bodies/mo for US Army<sup class="cite"><a href="04-allied-base.md">4·S30</a></sup></td></tr>
+<tr><td>CA</td><td>NALAGX + Eurenco (New Brunswick, planned)</td><td>C$1&nbsp;B+ JV; ops 2029; biggest Canadian explosives factory since WWII<sup class="cite"><a href="04-allied-base.md">4·S26</a></sup></td></tr>
+<tr><td>AU</td><td>Thales Australia — Mulwala (NSW) + Benalla (VIC)</td><td>500% larger rocket-motor mixing capacity; GWEO Strategic Partner Oct 2024<sup class="cite"><a href="04-allied-base.md">4·S20</a><a href="04-allied-base.md">4·S21</a></sup></td></tr>
+<tr><td>JP</td><td>NOF Corporation — sole Japanese rocket-propellant supplier since 1955</td><td>Japan defence sales +40% YoY 2024 to ~$13.3&nbsp;B; 155&nbsp;mm shells planned for UK<sup class="cite"><a href="04-allied-base.md">4·S31</a><a href="04-allied-base.md">4·S32</a></sup></td></tr>
+<tr><td>KR</td><td>Hanwha Aerospace — Yeosu + Boeun</td><td>1.2&nbsp;M MCS modules/yr Yeosu (≈250k 155&nbsp;mm rounds-equiv); Boeun ops 2027 doubles MCS to ~500k/yr; <strong>$1–1.3&nbsp;B Pine Bluff Arsenal US plant, lease Jan 2026</strong><sup class="cite"><a href="04-allied-base.md">4·S17</a><a href="04-allied-base.md">4·S33</a></sup></td></tr>
+<tr><td>KR</td><td>Poongsan</td><td>~600,000 155&nbsp;mm rounds shipped to US (2022–23) for re-export to Ukraine<sup class="cite"><a href="04-allied-base.md">4·S18</a></sup></td></tr>
+<tr><td>IL</td><td>Elbit Systems Land (incl. ex-IMI)</td><td>$760&nbsp;M IMOD orders 2024; $340&nbsp;M 10-yr deal; new raw-materials plant<sup class="cite"><a href="04-allied-base.md">4·S34</a></sup></td></tr>
+<tr><td>IL</td><td>Tomer (state) — Arrow 3, Barak MX motors</td><td>NIS 550&nbsp;M (~$148&nbsp;M) sales 2024; expanded post-Oct 7<sup class="cite"><a href="04-allied-base.md">4·S34</a></sup></td></tr>
+</tbody>
+</table>
+
+<h4>Frameworks: NTIB, AUKUS, ASAP / EDIP</h4>
+<ul>
+<li><strong>NTIB</strong> (US, Canada, UK, Australia from FY17 NDAA, New Zealand from FY23 NDAA) treats partner-country sources as essentially "domestic" for DPA and many DFARS waivers. Under-used historically; analysts have flagged "the NTIB is dying" without action.<sup class="cite"><a href="04-allied-base.md">4·S23</a></sup></li>
+<li><strong>AUKUS Pillar 2</strong> — HyFliTE Project Arrangement Nov 2024. <strong>Apr 2024 BIS interim final rule</strong> exempts ~80% of Commerce-controlled defence exports to Aus/UK from licence; <strong>UK Open General Licence</strong> for AUKUS partners effective 1 Sept 2024.<sup class="cite"><a href="04-allied-base.md">4·S24</a><a href="04-allied-base.md">4·S28</a></sup></li>
+<li><strong>EU ASAP</strong> (Reg. 2023/1525) — €500&nbsp;M to 31 projects (Mar 2024); Phase 3 €513&nbsp;M EU contribution co-financing ~€1.4&nbsp;B total. Allocation: powder ~€248&nbsp;M, explosives ~€124&nbsp;M, shells ~€90&nbsp;M, missiles ~€50&nbsp;M.<sup class="cite"><a href="04-allied-base.md">4·S22</a></sup></li>
+<li><strong>EU EDIP</strong> — successor instrument; €1.5&nbsp;B 2025–2027; €300&nbsp;M earmarked Ukraine Support Instrument; first calls 31 March 2026.<sup class="cite"><a href="04-allied-base.md">4·S27</a></sup></li>
+</ul>
+
+<h4>Where allies do <em>not</em> cover US shortfalls</h4>
+<ol>
+<li><strong>TNT</strong> — Eurenco Sorgues (600 → 1,300 t/yr by 2028), Rheinmetall Expal (Spain), Simmel Difesa (Italy). None matches Holston-era scale; allied surplus fully spoken for in NATO European stockpile rebuild.<sup class="cite"><a href="04-allied-base.md">4·S5</a><a href="04-allied-base.md">4·S7</a><a href="04-allied-base.md">4·S18</a></sup></li>
+<li><strong>CL-20 / advanced energetics at scale</strong> — no allied production confirmed at scale. UK BAE continuous-flow energetics is R&amp;D, not production.<sup class="cite"><a href="04-allied-base.md">4·S2</a></sup></li>
+<li><strong>Bulk RDX/HMX</strong> — Chemring Nobel (NO) and Nitrochemie/Aschau-Wimmis are the two European producers; both bottlenecked. Rheinmetall Unterlüß adds 1,900 t/yr RDX but only at full rate 2027.<sup class="cite"><a href="04-allied-base.md">4·S15</a><a href="04-allied-base.md">4·S29</a></sup></li>
+<li><strong>Ammonium perchlorate</strong> — principal allied producers feed NATO via US (American Pacific) and Korea (Hanwha). Europe lacks an AP source. Allied "complementarity" is one-way.<sup class="cite"><a href="02-domestic-producers.md">2·S10</a><a href="02-domestic-producers.md">2·S11</a></sup></li>
+<li><strong>Solid rocket motors above tactical class</strong> — ArianeGroup/Avio (Europropulsion P120/P160 — Ariane 6, dual-use limited) and Roxel (tactical) cover smaller motors; large allied SRM capacity to back-fill Northrop / Aerojet shortfalls is essentially non-existent.<sup class="cite"><a href="04-allied-base.md">4·S10</a></sup></li>
+<li><strong>IM / IMX-class explosives</strong> — Available via Expal (Spain) and Eurenco; capacity modest relative to US BAE Holston / D&amp;Z demand.<sup class="cite"><a href="04-allied-base.md">4·S18</a><a href="04-allied-base.md">4·S7</a></sup></li>
+</ol>
+</section>
+
+<!-- ================= BOTTLENECKS ================= -->
+<section id="bottlenecks">
+<h2>5 &middot; Top bottlenecks &mdash; where capex matches and where it doesn't</h2>
+
+<table>
+<thead><tr><th>#</th><th>Bottleneck</th><th>Capex addressing it</th><th>Gap remaining</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>155&nbsp;mm shell throughput (LAP + energetic fill)</strong> — ~40k/mo Oct 2025 vs 100k target</td><td>~$5&nbsp;B; Mesquite TX, Camden AR LAP, Parsons KS, Iowa AAP FAC ($635&nbsp;M, 2029)<sup class="cite"><a href="05-bottlenecks-capex.md">5·S2</a><a href="05-bottlenecks-capex.md">5·S15</a><a href="05-bottlenecks-capex.md">5·S16</a><a href="05-bottlenecks-capex.md">5·S17</a></sup></td><td>Energetic fill (TNT/IMX-101) gating; GD-OTS Mesquite ramp under cure notice (Feb 2026)<sup class="cite"><a href="05-bottlenecks-capex.md">5·S15</a></sup></td></tr>
+<tr><td>2</td><td><strong>TNT</strong> — zero domestic production since 1986</td><td>$435&nbsp;M REPKON USA Graham KY (Nov 2024)<sup class="cite"><a href="05-bottlenecks-capex.md">5·S25</a></sup></td><td>Plant not operational until ~2027–2028; interim import dependence persists<sup class="cite"><a href="05-bottlenecks-capex.md">5·S25</a></sup></td></tr>
+<tr><td>3</td><td><strong>RDX/HMX/PBX</strong> — Holston AAP single source; all PBX-filled missiles trace back (Excalibur, GMLRS, JASSM, LRASM, ATACMS)</td><td>$8.8&nbsp;B BAE 10-yr; new nitration 8 → 15&nbsp;Mlb/yr; $164&nbsp;M EDC; $169.5&nbsp;M ANSol<sup class="cite"><a href="05-bottlenecks-capex.md">5·S6</a><a href="05-bottlenecks-capex.md">5·S7</a><a href="05-bottlenecks-capex.md">5·S26</a></sup></td><td>Still single-site, single-operator; HMX globally 58% concentrated<sup class="cite"><a href="02-domestic-producers.md">2·S2</a></sup></td></tr>
+<tr><td>4</td><td><strong>Solid rocket motors</strong> — duopoly + sub-tier single sources</td><td>Northrop $1&nbsp;B+ over 7 yrs; L3Harris $1.265&nbsp;B Orange VA (Apr 2026); $215.6&nbsp;M Camden coop; DPA Title III &gt;$130&nbsp;M to Anduril, X-Bow, Americarb, GD-OTS<sup class="cite"><a href="05-bottlenecks-capex.md">5·S22</a><a href="05-bottlenecks-capex.md">5·S24</a><a href="05-bottlenecks-capex.md">5·S33</a><a href="05-bottlenecks-capex.md">5·S34</a></sup></td><td>Capacity targets (NG 13k → 25k/yr by 2029) trail demand for hypersonics + Patriot 2,000/yr + Tomahawk 1,000/yr ramps<sup class="cite"><a href="05-bottlenecks-capex.md">5·S21</a><a href="05-bottlenecks-capex.md">5·S18</a></sup></td></tr>
+<tr><td>5</td><td><strong>Ammonium perchlorate</strong> — sole DoD-Grade-1 producer (AMPAC)</td><td>$100&nbsp;M expansion (board-approved Apr 2025), +50% capacity<sup class="cite"><a href="05-bottlenecks-capex.md">5·S8</a></sup></td><td>Still single-source; new line not online; no second qualified DoD source<sup class="cite"><a href="02-domestic-producers.md">2·S10</a></sup></td></tr>
+<tr><td>6</td><td><strong>Nitrocellulose</strong> — Radford AAP principal US source; legacy WWI-era process</td><td>$177.8&nbsp;M BAE NC facility final phase; $15.4&nbsp;M Parsons design Jul 2024; GD-OTS Canada Valleyfield $355.7&nbsp;M<sup class="cite"><a href="05-bottlenecks-capex.md">5·S9</a><a href="05-bottlenecks-capex.md">5·S10</a><a href="05-bottlenecks-capex.md">5·S29</a></sup></td><td>Commissioning 2025–26 IOC, full 2031; relies on Canadian and European overflow<sup class="cite"><a href="02-domestic-producers.md">2·S13</a></sup></td></tr>
+<tr><td>7</td><td><strong>Energetic plasticisers (NG, BDNPA/F, BTTN)</strong></td><td>SERDP/ESTCP biosynthetic-route project only<sup class="cite"><a href="05-bottlenecks-capex.md">5·S11</a></sup></td><td>No major announced production capex 2022–2026 — significant uncovered gap</td></tr>
+<tr><td>8</td><td><strong>Black powder</strong> — sole US producer (Goex/Estes, Camp Minden LA)</td><td>$13.0&nbsp;M DPA award to Estes for 7 oxidisers + muzzle suppressant (Nov 2024)<sup class="cite"><a href="05-bottlenecks-capex.md">5·S12</a></sup></td><td>Single-site re-established, not duplicated</td></tr>
+<tr><td>9</td><td><strong>155&nbsp;mm propellant M31A2 (MACS)</strong> — sole source GD-OTS Valleyfield (QC)</td><td>Canadian govt commitment ~$1&nbsp;B incl. $355.7&nbsp;M NC + $642&nbsp;M Le Gardeur LAP; 6 → 16&nbsp;Mlb/yr<sup class="cite"><a href="05-bottlenecks-capex.md">5·S29</a></sup></td><td>Single national supplier (allied), not duplicated; expansion runs to 2028+</td></tr>
+<tr><td>10</td><td><strong>Workforce</strong> — energetics chemists &amp; skilled OIB technicians</td><td>NDIS workforce pillar; ACMI $75&nbsp;M Munitions Campus; America's Cutting Edge with MS State + Penn State Behrend; EMRTC training<sup class="cite"><a href="05-bottlenecks-capex.md">5·S31</a><a href="05-bottlenecks-capex.md">5·S32</a><a href="05-bottlenecks-capex.md">5·S36</a><a href="05-bottlenecks-capex.md">5·S37</a></sup></td><td>No published targeted pipeline figures; energetics PhD throughput remains low<sup class="cite"><a href="05-bottlenecks-capex.md">5·S35</a></sup></td></tr>
+</tbody>
+</table>
+
+<h4>Production-rate targets ("ramp math")</h4>
+<table>
+<thead><tr><th>Munition</th><th>Baseline</th><th>Target</th><th>Target date</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>155&nbsp;mm M795/M1156</td><td>14,000/mo (Oct 2023); ~40,000/mo (Oct 2025)</td><td>100,000/mo</td><td>Original Oct 2025; revised mid-2026</td><td>Severe — fill capacity gating<sup class="cite"><a href="05-bottlenecks-capex.md">5·S1</a><a href="05-bottlenecks-capex.md">5·S2</a><a href="05-bottlenecks-capex.md">5·S28</a></sup></td></tr>
+<tr><td>GMLRS</td><td>833/mo (2022); 1,167/mo (2024)</td><td>14,000/yr</td><td>2025 ramp; NG SRM 14k/yr</td><td>On track per Lockheed/NG<sup class="cite"><a href="05-bottlenecks-capex.md">5·S18</a><a href="05-bottlenecks-capex.md">5·S34</a></sup></td></tr>
+<tr><td>Javelin</td><td>~2,100/yr (2023)</td><td>3,960/yr</td><td>Late 2026</td><td>On track per Lockheed<sup class="cite"><a href="05-bottlenecks-capex.md">5·S19</a></sup></td></tr>
+<tr><td>Stinger</td><td>0/mo (pre-2022 cold line)</td><td>60/mo</td><td>Restart 2023 → ramp 2024</td><td>Component obsolescence; line through 2029<sup class="cite"><a href="05-bottlenecks-capex.md">5·S13</a></sup></td></tr>
+<tr><td>PAC-3 MSE</td><td>500 (2024); 620 (2025)</td><td>2,000/yr (~3.2× current)</td><td>End 2030</td><td>Framework signed Jan 2026; SRM gating<sup class="cite"><a href="05-bottlenecks-capex.md">5·S21</a></sup></td></tr>
+<tr><td>JASSM/LRASM (Troy AL)</td><td>720/yr (2024)</td><td>1,100/yr combined</td><td>2026</td><td>Capex flowed Aug 2024 ($3.2&nbsp;B UCA)<sup class="cite"><a href="05-bottlenecks-capex.md">5·S18</a></sup></td></tr>
+<tr><td>Tomahawk</td><td>~90–100/yr</td><td>1,000/yr</td><td>3–4 years out</td><td>RTX framework<sup class="cite"><a href="05-bottlenecks-capex.md">5·S18</a></sup></td></tr>
+<tr><td>SRMs (Northrop)</td><td>~13,000/yr (2024)</td><td>25,000/yr</td><td>2029</td><td>ABL WV doubled since 2021, target triple by 2027<sup class="cite"><a href="05-bottlenecks-capex.md">5·S34</a><a href="02-domestic-producers.md">2·S18</a></sup></td></tr>
+<tr><td>SRM propellant (NG Elkton)</td><td>~30 Mlb/yr</td><td>~50 Mlb/yr</td><td>2028</td><td>Elkton MD expansion<sup class="cite"><a href="05-bottlenecks-capex.md">5·S34</a></sup></td></tr>
+<tr><td>RDX (Holston)</td><td>8 Mlb/yr</td><td>15 Mlb/yr</td><td>Post-2024 facility</td><td>New nitration ongoing<sup class="cite"><a href="05-bottlenecks-capex.md">5·S7</a><a href="02-domestic-producers.md">2·S26</a></sup></td></tr>
+<tr><td>AP (AMPAC)</td><td>baseline</td><td>+50% via new line</td><td>Post-2027</td><td>$100&nbsp;M expansion approved Apr 2025<sup class="cite"><a href="05-bottlenecks-capex.md">5·S8</a></sup></td></tr>
+<tr><td>155&nbsp;mm propellant M31A2 (Valleyfield)</td><td>6 Mlb/yr</td><td>16 Mlb/yr</td><td>Per Canadian funding</td><td>Allied single source<sup class="cite"><a href="05-bottlenecks-capex.md">5·S29</a><a href="04-allied-base.md">4·S19</a></sup></td></tr>
+</tbody>
+</table>
+
+<div class="callout"><strong>Bottom line.</strong> The DoD/Army capex chronology since Feb 2022 plausibly addresses ~70% of the binding bottlenecks (155&nbsp;mm metal parts, SRM duopoly, Holston modernisation, AP, NC). The remaining ~30% — energetic plasticisers, nitroguanidine, DNAN, and the energetics workforce pipeline — is structurally underfunded and is the most likely point of failure for the FY26–28 ramp targets across PAC-3, Tomahawk, JASSM/LRASM and 155&nbsp;mm.<sup class="cite"><a href="05-bottlenecks-capex.md">5·S5</a><a href="05-bottlenecks-capex.md">5·S11</a><a href="05-bottlenecks-capex.md">5·S18</a><a href="05-bottlenecks-capex.md">5·S21</a></sup></div>
+</section>
+
+<!-- ================= CHRONOLOGY ================= -->
+<section id="chronology">
+<h2>Capex chronology 2022–2026 (US + allied)</h2>
+<table>
+<thead><tr><th>Date</th><th>Recipient / operator</th><th>Action</th><th class="num">Value</th><th>Src</th></tr></thead>
+<tbody>
+<tr><td>Apr 2022</td><td>Raytheon (RTX)</td><td>Stinger ~1,300 missiles (first order in 2 decades)</td><td class="num">$624&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S13</a></sup></td></tr>
+<tr><td>26 Jul 2022</td><td>BAE Systems OSI</td><td>Radford AAP 5-yr operating-contract extension to 31 Dec 2026</td><td class="num">$1.3&nbsp;B</td><td><sup class="cite"><a href="01-policy-investment.md">1·S8</a><a href="01-policy-investment.md">1·S9</a></sup></td></tr>
+<tr><td>Mar 2023</td><td>Parsons / USACE</td><td>Holston AAP Explosive Decomposition Chamber</td><td class="num">$164&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S26</a></sup></td></tr>
+<tr><td>Apr 2023</td><td>Aerojet Rocketdyne (now L3Harris)</td><td>DoD coop agmt — Camden AR / Huntsville AL / Orange VA SRM expansion</td><td class="num">$215.6&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S22</a><a href="02-domestic-producers.md">2·S19</a></sup></td></tr>
+<tr><td>Apr 2023</td><td>GD-OTS (Scranton + Wilkes-Barre)</td><td>155&nbsp;mm forging task order</td><td class="num">$217&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S39</a><a href="02-domestic-producers.md">2·S40</a></sup></td></tr>
+<tr><td>1 Aug 2023</td><td>Rheinmetall</td><td>Acquires Expal Systems (Spain)</td><td class="num">~€1.2&nbsp;B</td><td><sup class="cite"><a href="04-allied-base.md">4·S18</a></sup></td></tr>
+<tr><td>Sep 2023</td><td>ACMI Federal</td><td>Munitions Campus (Indiana) — energetics, hypersonics</td><td class="num">$75&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S31</a></sup></td></tr>
+<tr><td>Sep 2023</td><td>GD-OTS Camden AR</td><td>155&nbsp;mm M1128 LAP task order under $974&nbsp;M umbrella</td><td class="num">$218&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S43</a><a href="02-domestic-producers.md">2·S46</a></sup></td></tr>
+<tr><td>12 Dec 2023</td><td>BAE Systems OSI</td><td>Holston AAP 10-yr operating contract (1 Jan 2024 – 31 Dec 2033)</td><td class="num">$8.8&nbsp;B</td><td><sup class="cite"><a href="01-policy-investment.md">1·S4</a><a href="01-policy-investment.md">1·S5</a></sup></td></tr>
+<tr><td>Feb 2024</td><td>7 vendors (Lacamas, CoorsTek, Magrathea, METSS, Estes, Synthio, Powdermet)</td><td>DPA Title III "Critical Defense Chemicals"</td><td class="num">$192.5&nbsp;M</td><td><sup class="cite"><a href="03-precursor-dependencies.md">3·S26</a><a href="03-precursor-dependencies.md">3·S27</a></sup></td></tr>
+<tr><td>Feb 2024</td><td>Rheinmetall (DE)</td><td>EU ASAP grant for 155&nbsp;mm + powder expansion</td><td class="num">€130&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>Feb 2024</td><td>Bundeswehr / Rheinmetall Unterlüß</td><td>Groundbreaking ~€500–600&nbsp;M plant</td><td class="num">~$535–640&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S11</a></sup></td></tr>
+<tr><td>Mar 2024</td><td>EU Commission ASAP</td><td>€500&nbsp;M / 31 projects allocation</td><td class="num">€500&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S22</a></sup></td></tr>
+<tr><td>Mar 2024</td><td>Spain → Rheinmetall Expal</td><td>94,200 155&nbsp;mm framework</td><td class="num">€208&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S18</a></sup></td></tr>
+<tr><td>Mar 2024</td><td>Northrop Grumman</td><td>Allegany Ballistics Lab (NIROP) WV expansion</td><td class="num">$178&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S51</a><a href="05-bottlenecks-capex.md">5·S23</a></sup></td></tr>
+<tr><td>5 Mar 2024</td><td>Olin Winchester</td><td>Lake City AAP — 6.8&nbsp;mm NGSW ammo plant construction</td><td>n/d publicly</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S34</a></sup></td></tr>
+<tr><td>Apr 2024</td><td>BIS</td><td>AUKUS interim final rule — EAR easements</td><td>regulatory</td><td><sup class="cite"><a href="04-allied-base.md">4·S28</a></sup></td></tr>
+<tr><td>Apr 2024</td><td>Ukraine Security Supplemental (P.L. 118-50)</td><td>~$3.1&nbsp;B for 155&nbsp;mm production / OIB ammunition</td><td class="num">$3.1&nbsp;B</td><td><sup class="cite"><a href="01-policy-investment.md">1·S6</a><a href="01-policy-investment.md">1·S48</a></sup></td></tr>
+<tr><td>21 May 2024</td><td>IMOD → Elbit Systems</td><td>Ammunition group of contracts</td><td class="num">$760&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S34</a></sup></td></tr>
+<tr><td>29 May 2024</td><td>GD-OTS</td><td>Mesquite TX UAPL opening (155&nbsp;mm, $576&nbsp;M cumulative package)</td><td class="num">$576&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S47</a><a href="02-domestic-producers.md">2·S48</a></sup></td></tr>
+<tr><td>Jul 2024</td><td>Rheinmetall</td><td>Takes over Várpalota plant (Hungary)</td><td>n/d</td><td><sup class="cite"><a href="04-allied-base.md">4·S13</a></sup></td></tr>
+<tr><td>Aug 2024</td><td>Javelin JV (LM/RTX)</td><td>FY24 production contract</td><td class="num">$1.3&nbsp;B</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S19</a></sup></td></tr>
+<tr><td>Aug 2024</td><td>Lockheed Martin</td><td>JASSM/LRASM capacity expansion (UCA)</td><td class="num">$3.2&nbsp;B</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S18</a></sup></td></tr>
+<tr><td>Sep 2024</td><td>Multiple (Americarb $12.6&nbsp;M; GD-OTS $20.9&nbsp;M)</td><td>DPA Title III SRM nozzle/insulator</td><td class="num">$33.5&nbsp;M</td><td><sup class="cite"><a href="01-policy-investment.md">1·S36</a><a href="01-policy-investment.md">1·S37</a></sup></td></tr>
+<tr><td>Oct 2024</td><td>Australia Defence Min.</td><td>GWEO Plan release</td><td class="num">A$16–21&nbsp;B / decade</td><td><sup class="cite"><a href="04-allied-base.md">4·S20</a></sup></td></tr>
+<tr><td>Oct 2 2024</td><td>IMT Precision (Ingersoll ON)</td><td>New 155&nbsp;mm M795/M1128 production lines</td><td>n/d</td><td><sup class="cite"><a href="04-allied-base.md">4·S30</a></sup></td></tr>
+<tr><td>30 Oct 2024</td><td>Goex Industries</td><td>Small explosion at Camp Minden LA</td><td>disruption</td><td><sup class="cite"><a href="03-precursor-dependencies.md">3·S61</a></sup></td></tr>
+<tr><td>Nov 2024</td><td>REPKON USA-Defense LLC</td><td>Graham KY — first US TNT plant since 1986; 5&nbsp;Mlb/yr; ~Nov 2028 completion</td><td class="num">$435&nbsp;M ceiling</td><td><sup class="cite"><a href="01-policy-investment.md">1·S10</a><a href="01-policy-investment.md">1·S11</a></sup></td></tr>
+<tr><td>Nov 2024</td><td>CCC + Estes Energetics</td><td>NQ recrystallisation (DPA Title III)</td><td class="num">$5.1&nbsp;M</td><td><sup class="cite"><a href="03-precursor-dependencies.md">3·S25</a><a href="02-domestic-producers.md">2·S14</a></sup></td></tr>
+<tr><td>19 Nov 2024</td><td>AUKUS</td><td>HyFliTE Project Arrangement (Pillar 2 hypersonics)</td><td>regulatory</td><td><sup class="cite"><a href="04-allied-base.md">4·S24</a></sup></td></tr>
+<tr><td>Dec 2024</td><td>Anduril</td><td>DPA Title III SRM expansion (initial)</td><td class="num">$14.3&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S33</a></sup></td></tr>
+<tr><td>Dec 2024</td><td>X-Bow Launch Systems</td><td>Advanced integrated motor manufacturing</td><td class="num">$191.3&nbsp;M / 4&nbsp;yrs</td><td><sup class="cite"><a href="01-policy-investment.md">1·S35</a></sup></td></tr>
+<tr><td>Dec 2024</td><td>MBDA</td><td>Acquires remaining 50% of Roxel from Safran</td><td>M&amp;A</td><td><sup class="cite"><a href="04-allied-base.md">4·S10</a><a href="04-allied-base.md">4·S15</a></sup></td></tr>
+<tr><td>Jan 2025</td><td>Anduril</td><td>DPA Title III SRM (second tranche)</td><td class="num">$14.3&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S33</a></sup></td></tr>
+<tr><td>Feb 2025</td><td>L3Harris (DPA Title III)</td><td>Camden AR AAPF groundbreaking — SRM "Factories of the Future"</td><td class="num">$215.6&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S19</a><a href="02-domestic-producers.md">2·S52</a></sup></td></tr>
+<tr><td>Feb 2025</td><td>Denmark / Nammo</td><td>Restart Elling plant; Acceleration Fund</td><td class="num">DKK 8.6&nbsp;B (~$1.23&nbsp;B)</td><td><sup class="cite"><a href="04-allied-base.md">4·S25</a></sup></td></tr>
+<tr><td>12 Feb 2025</td><td>Olin Winchester</td><td>Lake City AAP NGSW groundbreaking (450,000 sq ft)</td><td>n/d</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S34</a><a href="02-domestic-producers.md">2·S35</a></sup></td></tr>
+<tr><td>20 Mar 2025</td><td>Eurenco</td><td>Bergerac plant inauguration (€60&nbsp;M Eurenco + DGA)</td><td class="num">~$64&nbsp;M</td><td><sup class="cite"><a href="04-allied-base.md">4·S6</a><a href="04-allied-base.md">4·S7</a><a href="04-allied-base.md">4·S8</a></sup></td></tr>
+<tr><td>Mar 2025</td><td>MBDA</td><td>+33% output 2024 disclosed; €2.4&nbsp;B 2025–2029 capex</td><td class="num">~$2.57&nbsp;B</td><td><sup class="cite"><a href="04-allied-base.md">4·S15</a></sup></td></tr>
+<tr><td>Mar 2025</td><td>Diehl Defence</td><td>Group capex announcement</td><td class="num">~€1&nbsp;B</td><td><sup class="cite"><a href="04-allied-base.md">4·S15</a></sup></td></tr>
+<tr><td>2 Apr 2025</td><td>REPKON USA / Paligen</td><td>Acquires GD-OTS Garland TX operations</td><td>M&amp;A</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S49</a></sup></td></tr>
+<tr><td>14 Apr 2025</td><td>NewMarket / AMPAC</td><td>$100&nbsp;M AP expansion (board approval); +&gt;50% capacity by 2026</td><td class="num">$100&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S11</a><a href="02-domestic-producers.md">2·S12</a></sup></td></tr>
+<tr><td>22 Apr 2025</td><td>Army + GD-OTS Camden AR</td><td>155&nbsp;mm LAP facility opening; 50,000/mo at FOC</td><td class="num">$110&nbsp;M GD investment</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S43</a><a href="02-domestic-producers.md">2·S44</a></sup></td></tr>
+<tr><td>29 Apr 2025</td><td>US Treasury</td><td>Sanctions 6 Chinese entities + 6 Iranians for sodium perchlorate shipments</td><td>regulatory</td><td><sup class="cite"><a href="03-precursor-dependencies.md">3·S12</a><a href="03-precursor-dependencies.md">3·S13</a></sup></td></tr>
+<tr><td>16 Jun 2025</td><td>USACE → Parsons</td><td>Holston AAP — ANSol Tank Farm (4-yr design-build)</td><td class="num">$169.5&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S20</a></sup></td></tr>
+<tr><td>Aug 2025</td><td>MSM Group N. America</td><td>Iowa AAP automated LAP plant; 36k 155&nbsp;mm/yr; complete 10 Aug 2029</td><td class="num">$635.2&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S38</a><a href="05-bottlenecks-capex.md">5·S17</a></sup></td></tr>
+<tr><td>6 Aug 2025</td><td>Anduril</td><td>McHenry MS SRM plant ribbon-cut; first new SRM plant in 50 yrs; 6,000/yr target</td><td class="num">~$75&nbsp;M + $14&nbsp;M DPA</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S21</a><a href="02-domestic-producers.md">2·S56</a></sup></td></tr>
+<tr><td>5 Sep 2025</td><td>Rheinmetall</td><td>Unterlüß plant opens (Chancellor + RM CEO)</td><td>(within €500–600&nbsp;M)</td><td><sup class="cite"><a href="04-allied-base.md">4·S11</a><a href="04-allied-base.md">4·S12</a></sup></td></tr>
+<tr><td>26 Sep 2025</td><td>Americarb / GD-OTS</td><td>DPA Title III SRM nozzle insulation / capacity</td><td class="num">$33.5&nbsp;M</td><td><sup class="cite"><a href="01-policy-investment.md">1·S36</a><a href="01-policy-investment.md">1·S37</a></sup></td></tr>
+<tr><td>2 Oct 2025</td><td>Anduril</td><td>Additional DPA Title III SRM expansion</td><td class="num">$43.7&nbsp;M</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S33</a></sup></td></tr>
+<tr><td>10 Oct 2025</td><td>Accurate Energetic Systems (McEwen TN)</td><td>Explosions; 16 killed; sub-tier supplier lost</td><td>disruption</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S24</a><a href="02-domestic-producers.md">2·S25</a></sup></td></tr>
+<tr><td>3 Nov 2025</td><td>Rheinmetall Victoria SA JV (RO)</td><td>Powder/MCS plant signed; ops 2026–2028</td><td class="num">€535&nbsp;M (~$572&nbsp;M)</td><td><sup class="cite"><a href="04-allied-base.md">4·S14</a></sup></td></tr>
+<tr><td>Nov 2025</td><td>L3Harris (Camden AR)</td><td>AAPF groundbreaking #2; 110 acres, 230,000 sq ft new; 6× SRM target</td><td class="num">$193&nbsp;M Arkansas spend</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S52</a></sup></td></tr>
+<tr><td>Nov 2025</td><td>EU Council</td><td>EDIP final approval; €1.5&nbsp;B 2025–2027</td><td class="num">€1.5&nbsp;B</td><td><sup class="cite"><a href="04-allied-base.md">4·S27</a></sup></td></tr>
+<tr><td>22 Dec 2025</td><td>Army Contracting Command</td><td>Radford AAP recompete — draft RFP issued</td><td class="num">$10&nbsp;B ceiling, up to 30 yrs</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S4</a></sup></td></tr>
+<tr><td>23 Dec 2025</td><td>Systima / R.E. Darling</td><td>DPA Title III SRM components</td><td class="num">$32.7&nbsp;M</td><td><sup class="cite"><a href="01-policy-investment.md">1·S38</a><a href="01-policy-investment.md">1·S39</a></sup></td></tr>
+<tr><td>Jan 2026</td><td>L3Harris Missile Solutions</td><td>DoD convertible-preferred funding for 2026 IPO and SRM ramp</td><td class="num">$1&nbsp;B</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S22</a></sup></td></tr>
+<tr><td>6 Jan 2026</td><td>Lockheed Martin / DoW</td><td>PAC-3 MSE 7-yr framework — triple to 2,000/yr by 2030</td><td class="num">$4.7&nbsp;B (first contract)</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S21</a></sup></td></tr>
+<tr><td>Jan 2026</td><td>Hanwha Defense USA</td><td>Pine Bluff Arsenal preliminary lease ($1.0–1.3&nbsp;B MCS plant; ~1.5&nbsp;M MCS modules/yr; ops 2029)</td><td class="num">$1.0–1.3&nbsp;B</td><td><sup class="cite"><a href="04-allied-base.md">4·S33</a><a href="01-policy-investment.md">1·S20</a><a href="01-policy-investment.md">1·S21</a></sup></td></tr>
+<tr><td>12 Feb 2026</td><td>US Army</td><td>Capability Program Executive for Ammunition &amp; Energetics activated at Picatinny</td><td>reorg</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S68</a></sup></td></tr>
+<tr><td>16 Mar 2026</td><td>US Army (FY26 NDAA)</td><td>Blue Grass Army Depot KY — Energetics Center of Excellence; RDX/HMX research + manufacturing hub</td><td class="num">$903&nbsp;M</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S69</a></sup></td></tr>
+<tr><td>Mar 2026</td><td>Government of Canada</td><td>C$1.4&nbsp;B domestic ammunition production package; IMT Precision C$305.4&nbsp;M</td><td class="num">~$1&nbsp;B+ USD</td><td><sup class="cite"><a href="04-allied-base.md">4·S30</a></sup></td></tr>
+<tr><td>31 Mar 2026</td><td>EU EDIP</td><td>First call for proposals opens</td><td>regulatory</td><td><sup class="cite"><a href="04-allied-base.md">4·S27</a></sup></td></tr>
+<tr><td>8 Apr 2026</td><td>D&amp;Z + Army (Parsons KS)</td><td>155&nbsp;mm M795 LAP line ribbon-cut; 12,000/mo at FOC</td><td class="num">$36&nbsp;M Army NRE</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S42</a></sup></td></tr>
+<tr><td>Apr 2026</td><td>L3Harris (Orange VA)</td><td>Orange County VA Advanced Propulsion Facilities</td><td class="num">$1.265&nbsp;B</td><td><sup class="cite"><a href="05-bottlenecks-capex.md">5·S24</a></sup></td></tr>
+<tr><td>28 Apr 2026</td><td>Radford AAP</td><td>Lightning-strike blackout; 2 treated</td><td>disruption</td><td><sup class="cite"><a href="02-domestic-producers.md">2·S37</a><a href="03-precursor-dependencies.md">3·S62</a></sup></td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources">
+<h2>Sources and methodology</h2>
+<p>This synthesis draws from five parallel research streams compiled 2026-05-02. Each stream cites primary government releases (Army.mil, war.gov, BIS, CRS, GAO), corporate disclosures (BAE, Rheinmetall, Eurenco, NewMarket, Hanwha, L3Harris, Northrop), defence trade press (Defense News, Breaking Defense, National Defense Magazine, Inside Defense), and law-firm/analyst summaries (Crowell &amp; Moring, Holland &amp; Knight, Covington Inside Government Contracts) where helpful for synthesising legislative provisions. Every figure carries an inline source code in the underlying stream files.</p>
+
+<p><strong>Underlying research files</strong> (markdown, with full per-stream source tables):</p>
+<ul>
+  <li><a href="01-policy-investment.md">Stream 1 — US government policy &amp; financial mobilisation</a> (54 sources, S1–S54)</li>
+  <li><a href="02-domestic-producers.md">Stream 2 — US domestic energetics production base</a> (71 sources, S1–S71)</li>
+  <li><a href="03-precursor-dependencies.md">Stream 3 — US energetics precursor chemical dependencies</a> (66 sources, S1–S66)</li>
+  <li><a href="04-allied-base.md">Stream 4 — Allied energetics industrial base</a> (34 sources, S1–S34)</li>
+  <li><a href="05-bottlenecks-capex.md">Stream 5 — Bottlenecks &amp; capex chronology (integration)</a> (39 sources, S1–S39)</li>
+</ul>
+
+<h4>Methodological notes and caveats</h4>
+<ul>
+<li><strong>Currency.</strong> All headline values reported in USD. EU and AUD figures are converted at access-date FX (EUR ≈ 1.07 USD; GBP ≈ 1.27 USD; NOK ≈ 0.091 USD; SEK ≈ 0.093 USD; AUD ≈ 0.66 USD; CAD ≈ 0.72 USD); historical announcements retain their published rates where given.</li>
+<li><strong>Contract values.</strong> Where ceiling values and obligation values both exist, the ceiling is reported with a note. Fixed-price-with-EPA (e.g. $8.8&nbsp;B Holston) are stated as ceilings, not obligations.</li>
+<li><strong>Capacity figures.</strong> Capacity figures pre-2017 (e.g. legacy RDX/HMX, AP 40&nbsp;Mlb/yr) are flagged as historic where they appear and may be obsolete given the multi-billion-dollar modernisation wave currently in execution.</li>
+<li><strong>What we could not verify live.</strong> Several GAO and CRS PDFs returned 403 in this session (GAO-23-105352, GAO-24-106959 PDF, GAO-25-107016 PDF, GAO-25-107283 PDF, CRS R47833 PDF). Findings from those reports were taken from cross-corroborating reporting and from each report's GAO product page. Sodium azide US-import-percentage from China is unverified at access date — TRW's 2003 Mesa AZ closure is corroborated, but specific share data is not publicly quantified.</li>
+<li><strong>NDAA section numbers.</strong> Cross-checked across enrolled text (P.L. 118-31; P.L. 118-159) and law-firm summaries; FY26 numbering may shift between draft and final-conference versions, noted where relevant.</li>
+<li><strong>Out of scope.</strong> Naval ordnance and underwater explosives (TORPEX, PBXN-103/-105 specifics) treated only where they cross with conventional energetics. NNSA nuclear-weapon energetics treated only where the GAO findings on TATB/HMX bear on the conventional chain.</li>
+</ul>
+
+<div class="callout"><strong>Disclaimer.</strong> This synthesis is an open-source intelligence product compiled from public domain materials. It does not represent the views of any government, contractor, or trade body. Figures are accurate to the best of public reporting at the access date noted; readers should verify any number used for decision-making against the underlying primary source listed in the cited research-stream files.</div>
+</section>
+
+<footer>
+US &amp; Allied Energetics Industrial Base &middot; Synthesis report v1.0 &middot; Compiled 2026-05-02 &middot; All sources accessed 2026-05-02 &middot; <a href="01-policy-investment.md">stream 1</a> &middot; <a href="02-domestic-producers.md">stream 2</a> &middot; <a href="03-precursor-dependencies.md">stream 3</a> &middot; <a href="04-allied-base.md">stream 4</a> &middot; <a href="05-bottlenecks-capex.md">stream 5</a>
+</footer>
+
+</div>
+</body>
+</html>
